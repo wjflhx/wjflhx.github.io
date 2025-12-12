@@ -1,0 +1,134 @@
+.dual-pane-container {
+  display: flex;
+  height: calc(100vh - 73px);
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.left-pane {
+  border-right: 1px solid #e0e0e0;
+}
+
+.pane-header {
+  padding: 16px 24px;
+  background-color: #f9f9f9;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.pane-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.pane-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+  background-color: #fff;
+}
+
+.image-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.image-item {
+  flex-shrink: 0;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-size: 16px;
+  text-align: center;
+}
+
+.divider {
+  width: 1px;
+  background-color: #e0e0e0;
+  flex-shrink: 0;
+}
+
+/* Scrollbar styling for better UX */
+.pane-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pane-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pane-content::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 4px;
+}
+
+.pane-content::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+@media (max-width: 1024px) {
+  .dual-pane-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left-pane {
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    max-height: 50vh;
+  }
+
+  .right-pane {
+    max-height: 50vh;
+  }
+
+  .divider {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .dual-pane-container {
+    height: auto;
+  }
+
+  .pane-content {
+    padding: 16px;
+    max-height: 50vh;
+  }
+
+  .pane-header {
+    padding: 12px 16px;
+  }
+
+  .pane-header h2 {
+    font-size: 14px;
+  }
+}
